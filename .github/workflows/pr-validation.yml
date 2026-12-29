@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   build:
-    name: Build with Ruby 2.7 and Bundler 2.0.1
+    name: Build with Ruby 3.3.14 and Bundler 2.5.23
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
@@ -19,8 +19,8 @@ jobs:
       - name: Set up Ruby
         uses: ruby/setup-ruby@v1
         with:
-          ruby-version: 2.7.8
-          bundler: 2.0.1
+          ruby-version: 3.3.14
+          bundler: 2.5.23
 
       - name: Install dependencies
         run: bundle install
