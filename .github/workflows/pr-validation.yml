@@ -1,0 +1,32 @@
+name: PR validation
+
+on:
+  pull_request:
+    branches:
+      - master
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build with Ruby 3.3.14 and Bundler 2.5.23
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: 3.3.14
+          bundler: 2.5.23
+
+      - name: Install dependencies
+        run: bundle install
+
+      - name: Build Jekyll site
+        run: JEKYLL_ENV=production bundle exec jekyll build
+
+      - name: Build deployment action image
+        run: docker build --tag jekyll-build-dist-site --file .github/actions/build-dist-site/Dockerfile .github/actions/build-dist-site
