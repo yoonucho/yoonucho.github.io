@@ -27,3 +27,6 @@ jobs:
 
       - name: Build Jekyll site
         run: JEKYLL_ENV=production bundle exec jekyll build
+
+      - name: Build deployment action image
+        run: docker build --tag jekyll-build-dist-site --file .github/actions/build-dist-site/Dockerfile .github/actions/build-dist-site
