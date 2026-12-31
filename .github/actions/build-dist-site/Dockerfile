@@ -1,4 +1,4 @@
-FROM ruby:3.3.14-slim
+FROM ruby:3.3.14-slim-bookworm
 LABEL author="Yoonu Cho"
 LABEL version="1.0.0"
 
