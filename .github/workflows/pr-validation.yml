@@ -23,10 +23,12 @@ jobs:
           bundler: 2.5.23
 
       - name: Install dependencies
-        run: bundle install
+        run: |
+          bundle install
+          git diff -- Gemfile.lock
 
       - name: Build Jekyll site
-        run: JEKYLL_ENV=production bundle exec jekyll build
+        run: JEKYLL_ENV=production bundle exec jekyll build --strict_front_matter
 
       - name: Build deployment action image
         run: docker build --tag jekyll-build-dist-site --file .github/actions/build-dist-site/Dockerfile .github/actions/build-dist-site
@@ -42,6 +44,11 @@ jobs:
             bundle --version
             gcc --version
             bundle install
-            JEKYLL_ENV=production bundle exec jekyll build
+            JEKYLL_ENV=production bundle exec jekyll build --strict_front_matter
             test -s _site/index.html
+            test -s _site/style.css
+            grep -Fq "도서 목록" _site/index.html
+            grep -Fq "냥터레스트" _site/index.html
+            printf "Rendered post links: "
+            grep -c "class=\"post-link\"" _site/index.html
           '
