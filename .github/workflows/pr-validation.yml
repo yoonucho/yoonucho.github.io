@@ -30,3 +30,18 @@ jobs:
 
       - name: Build deployment action image
         run: docker build --tag jekyll-build-dist-site --file .github/actions/build-dist-site/Dockerfile .github/actions/build-dist-site
+
+      - name: Validate Jekyll build inside deployment container
+        shell: bash
+        run: |
+          git archive HEAD | docker run --rm -i --entrypoint /bin/sh jekyll-build-dist-site -ec '
+            mkdir -p /tmp/jekyll-site
+            cd /tmp/jekyll-site
+            tar -xf -
+            ruby --version
+            bundle --version
+            gcc --version
+            bundle install
+            JEKYLL_ENV=production bundle exec jekyll build
+            test -s _site/index.html
+          '
